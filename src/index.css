@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-navy: #0B192C;
+  --color-navy-elevated: #12243D;
+  --color-navy-soft: #1A3152;
+  --color-cream: #FAF8F5;
+  --color-cream-deep: #F1ECE3;
+  --color-gold: #C5A059;
+  --color-gold-hover: #B18C44;
+  --color-gold-light: #DEC184;
+  --color-charcoal: #2D3748;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle compositor-only scroll reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #order-receipt-printable,
+  #order-receipt-printable * {
+    visibility: visible;
+  }
+  #order-receipt-printable {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    color: #0b192c;
+    padding: 2rem;
+  }
+}

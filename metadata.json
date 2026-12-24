@@ -1,0 +1,6 @@
+{
+  "name": "The Bluebay Bistro",
+  "description": "Upscale-casual Nigerian and West African restaurant and catering destination in London, Ontario, featuring authentic individual plates, fresh pastries, and generous party trays.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
